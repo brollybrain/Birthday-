@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Wishlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Caveat:wght@400;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+min-height: 100vh;
+background: #0d0d0d;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘Caveat’, cursive;
+}
+
+.poster {
+width: 420px;
+min-height: 700px;
+background: linear-gradient(160deg, #1a1a1a 0%, #111 50%, #1c1510 100%);
+border-radius: 18px;
+padding: 40px 36px 50px;
+position: relative;
+overflow: hidden;
+box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,200,80,0.08);
+}
+
+/* Grain texture */
+.poster::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 200 200’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+opacity: 0.35;
+pointer-events: none;
+border-radius: 18px;
+}
+
+/* Gold glow top */
+.poster::after {
+content: ‘’;
+position: absolute;
+top: -60px;
+left: 50%;
+transform: translateX(-50%);
+width: 280px;
+height: 180px;
+background: radial-gradient(ellipse, rgba(255,190,50,0.15) 0%, transparent 70%);
+pointer-events: none;
+}
+
+/* Decorative corner dots */
+.corner {
+position: absolute;
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: rgba(255,190,50,0.4);
+}
+.corner.tl { top: 18px; left: 18px; }
+.corner.tr { top: 18px; right: 18px; }
+.corner.bl { bottom: 18px; left: 18px; }
+.corner.br { bottom: 18px; right: 18px; }
+
+/* Birthday badge */
+.badge {
+text-align: center;
+margin-bottom: 6px;
+position: relative;
+z-index: 2;
+}
+
+.badge-emoji {
+font-size: 28px;
+display: block;
+margin-bottom: 4px;
+animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-5px); }
+}
+
+.badge-text {
+font-family: ‘Caveat’, cursive;
+font-size: 13px;
+font-weight: 600;
+color: rgba(255,190,50,0.7);
+letter-spacing: 4px;
+text-transform: uppercase;
+}
+
+.title {
+font-family: ‘Dancing Script’, cursive;
+font-size: 46px;
+color: #fff;
+text-align: center;
+line-height: 1.1;
+position: relative;
+z-index: 2;
+margin-bottom: 4px;
+text-shadow: 0 2px 20px rgba(255,190,50,0.3);
+}
+
+.title span {
+color: #ffc83d;
+}
+
+.divider {
+display: flex;
+align-items: center;
+gap: 10px;
+margin: 16px 0 24px;
+position: relative;
+z-index: 2;
+}
+
+.divider-line {
+flex: 1;
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(255,190,50,0.5), transparent);
+}
+
+.divider-icon {
+font-size: 16px;
+}
+
+/* Notebook paper look */
+.notebook {
+background: #faf6f0;
+border-radius: 10px;
+padding: 28px 24px 32px;
+position: relative;
+z-index: 2;
+box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* Red margin line */
+.notebook::before {
+content: ‘’;
+position: absolute;
+left: 52px;
+top: 0;
+bottom: 0;
+width: 1.5px;
+background: rgba(255,100,100,0.25);
+border-radius: 10px;
+}
+
+/* Horizontal lines */
+.notebook-lines {
+position: absolute;
+inset: 0;
+padding: 28px 0;
+overflow: hidden;
+border-radius: 10px;
+pointer-events: none;
+}
+
+.notebook-lines::after {
+content: ‘’;
+position: absolute;
+inset: 0;
+background-image: repeating-linear-gradient(
+transparent,
+transparent 39px,
+rgba(100,140,200,0.15) 39px,
+rgba(100,140,200,0.15) 40px
+);
+background-position: 0 28px;
+}
+
+.notebook-title {
+font-family: ‘Dancing Script’, cursive;
+font-size: 26px;
+color: #2a2a2a;
+text-align: center;
+margin-bottom: 20px;
+padding-left: 20px;
+}
+
+.wishlist {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 0;
+}
+
+.wish-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 9px 0 9px 8px;
+border-bottom: none;
+position: relative;
+animation: slideIn 0.5s ease both;
+}
+
+.wish-item:nth-child(1) { animation-delay: 0.05s; }
+.wish-item:nth-child(2) { animation-delay: 0.1s; }
+.wish-item:nth-child(3) { animation-delay: 0.15s; }
+.wish-item:nth-child(4) { animation-delay: 0.2s; }
+.wish-item:nth-child(5) { animation-delay: 0.25s; }
+.wish-item:nth-child(6) { animation-delay: 0.3s; }
+.wish-item:nth-child(7) { animation-delay: 0.35s; }
+.wish-item:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes slideIn {
+from { opacity: 0; transform: translateX(-10px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+.check {
+width: 22px;
+height: 22px;
+border-radius: 4px;
+background: #2d7a3a;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+box-shadow: 0 2px 6px rgba(45,122,58,0.4);
+}
+
+.check svg {
+width: 13px;
+height: 13px;
+stroke: white;
+stroke-width: 2.5;
+fill: none;
+}
+
+.wish-emoji {
+font-size: 17px;
+flex-shrink: 0;
+}
+
+.wish-text {
+font-family: ‘Caveat’, cursive;
+font-size: 21px;
+font-weight: 600;
+color: #1a1a1a;
+line-height: 1;
+}
+
+/* Bottom of poster */
+.footer {
+text-align: center;
+margin-top: 22px;
+position: relative;
+z-index: 2;
+}
+
+.footer-text {
+font-family: ‘Caveat’, cursive;
+font-size: 15px;
+color: rgba(255,255,255,0.3);
+letter-spacing: 1px;
+}
+
+.footer-hearts {
+font-size: 18px;
+margin-top: 6px;
+display: block;
+letter-spacing: 6px;
+}
+</style>
+
+</head>
+<body>
+<div class="poster">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div class="badge">
+    <span class="badge-emoji">🎂</span>
+    <span class="badge-text">It's My Birthday</span>
+  </div>
+
+  <h1 class="title">My <span>Wishlist</span></h1>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">✨</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="notebook">
+    <div class="notebook-lines"></div>
+    <div class="notebook-title">Things I'd Love 🎁</div>
+    <ul class="wishlist">
+      <li class="wish-item">
+        <div class="check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <span class="wish-emoji">📱</span>
+        <span class="wish-text">iPhone 16 Pro</span>
+      </li>
+      <li class="wish-item">
+        <div class="check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <span class="wish-emoji">💻</span>
+        <span class="wish-text">MacBook Air</span>
+      </li>
+      <li class="wish-item">
+        <div class="check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <span class="wish-emoji">🎙️</span>
+        <span class="wish-text">Wireless Mic</span>
+      </li>
+      <li class="wish-item">
+        <div class="check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <span class="wish-emoji">💾</span>
+        <span class="wish-text">Portable SSD</span>
+      </li>
+      <li class="wish-item">
+        <div class="check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <span class="wish-emoji">👕</span>
+        <span class="wish-text">Jacket & Joggers</span>
+      </li>
+      <li class="wish-item">
+        <div class="check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <span class="wish-emoji">🖥️</span>
+        <span class="wish-text">Desk Setup Accessories</span>
+      </li>
+      <li class="wish-item">
+        <div class="check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <span class="wish-emoji">💡</span>
+        <span class="wish-text">Creator Light</span>
+      </li>
+      <li class="wish-item">
+        <div class="check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <span class="wish-emoji">🎧</span>
+        <span class="wish-text">Headphones</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <span class="footer-hearts">🎂</span>
+    <p class="footer-text">feel free to pick anything 😌</p>
+  </div>
+</div>
+</body>
+</html>
